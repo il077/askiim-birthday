@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>İyi ki Doğdun Aşkım</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #ffccd5, #ffe6ea);
+      font-family: 'Great Vibes', cursive;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .cake {
+      position: relative;
+      width: 180px;
+      height: 200px;
+      margin: 15vh auto 20px;
+      cursor: pointer;
+    }
+
+    .cake .base {
+      width: 100%;
+      height: 150px;
+      background: #ff5e78;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 0 15px rgba(255, 0, 64, 0.5);
+    }
+
+    .candle {
+      width: 10px;
+      height: 30px;
+      background: #fff;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -30px;
+      border-radius: 2px;
+    }
+
+    .flame {
+      width: 12px;
+      height: 12px;
+      background: yellow;
+      border-radius: 50%;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.3s infinite;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.3); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    .flame.hidden {
+      display: none;
+    }
+
+    .photo {
+      width: 280px;
+      display: none;
+      margin: 30px auto 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 0, 64, 0.4);
+      animation: fadein 2s ease-in-out;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .text {
+      font-size: 32px;
+      color: #c40039;
+      text-shadow: 1px 1px 2px #fff;
+      margin: 15px;
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 4s ease-in infinite;
+    }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: 0;
+        opacity: 1;
+      }
+      100% {
+        bottom: 100%;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cake" onclick="startSurprise()">
+    <div class="base"></div>
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+  <img src="IMG_6942.JPG" class="photo" id="photo" />
+  <div class="text" id="msg1">İyi ki doğdun aşkım 💖</div>
+  <div class="text" id="msg2">Seni çooook seviyorum! ❤️</div>
+
+  <script>
+    function startSurprise() {
+      document.getElementById('flame').classList.add('hidden');
+      setTimeout(() => {
+        document.getElementById('photo').style.display = 'block';
+        document.getElementById('msg1').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('msg2').style.display = 'block';
+        }, 1500);
+      }, 800);
+
+      for (let i = 0; i < 30; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.bottom = 0;
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => document.body.removeChild(heart), 5000);
+    }
+  </script>
+</body>
+</html>
